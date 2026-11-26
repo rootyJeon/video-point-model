@@ -152,3 +152,25 @@
     canvas.addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') highlight(pinned); });
   }
 })();
+
+// Copy BibTeX
+document.querySelectorAll('[data-copy]').forEach(button => {
+  const source = document.getElementById(button.dataset.copy);
+  const label = button.querySelector('span');
+  if (!source || !label) return;
+  const idle = label.textContent;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      label.textContent = 'Copied';
+    } catch {
+      const range = document.createRange(); range.selectNodeContents(source);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch {}
+      if (copied) sel.removeAllRanges();
+      label.textContent = copied ? 'Copied' : 'Press ⌘C';
+    }
+    setTimeout(() => { label.textContent = idle; }, 1600);
+  });
+});

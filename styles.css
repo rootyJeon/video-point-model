@@ -274,3 +274,14 @@ footer a { color: var(--muted); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .logo-strip { mask-image: none; -webkit-mask-image: none; overflow-x: auto; }
 }
+
+/* Citation */
+.citation-block { position: relative; }
+.bibtex { margin: 0; padding: 22px 120px 22px 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--band); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.65; color: #2f2f2f; white-space: pre; overflow-x: auto; }
+.copy-button { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px 0 11px; border: 1px solid var(--line); border-radius: 99px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1; transition: background .15s, border-color .15s; }
+.copy-button:hover { background: var(--accent-soft); border-color: var(--accent-line); }
+.copy-button .icon { width: 15px; height: 15px; }
+@media (max-width: 720px) {
+  .bibtex { padding: 18px 18px 56px; font-size: 12.5px; }
+  .copy-button { top: auto; bottom: 12px; right: 12px; }
+}
